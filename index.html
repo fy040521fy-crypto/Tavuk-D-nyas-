@@ -2459,3 +2459,76 @@ body>main .tablewrap{
  }
 }
 </style>
+<style>
+body{font-size:0!important}
+main{font-size:16px!important;margin:0!important;padding:10px!important;width:100%!important;max-width:none!important}
+body>header,main>.tabs,main>footer,#pwaInstallBar{display:none!important}
+main>.panel,main>section{width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box!important}
+main>.panel.hidden,main>section.hidden{display:none!important}
+main>.panel:not(.hidden),main>section:not(.hidden){display:block!important;min-height:95vh;padding:15px!important}
+#homeTiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#homeTiles button{
+height:115px;border-radius:18px;
+border:1px solid #d9a441;
+background:linear-gradient(145deg,#30203f,#11111e);
+color:white;font-size:16px;font-weight:bold;
+}
+#homeBack{display:none;width:100%;padding:14px;margin-bottom:12px}
+body.home-section #homeTiles{display:none!important}
+body.home-section #homeBack{display:block!important}
+</style>
+
+<script>
+(function(){
+const main=document.querySelector('body>main');
+const nav=main.querySelector('.tabs');
+const items=[
+['checks','📋 Günlük Kontroller'],
+['expiry','📅 SKT Takibi'],
+['stock','📦 Stok Takibi'],
+['staff','👥 Personel Performansı'],
+['handover','🔄 Vardiya Devir Teslim'],
+['targetManagement','🎯 Hedef Yönetimi'],
+['reports','📊 Raporlar']
+];
+const grid=document.createElement('div');
+grid.id='homeTiles';
+
+items.forEach(([id,label])=>{
+const b=document.createElement('button');
+b.textContent=label;
+b.onclick=()=>{
+const old=nav.querySelector('[data-tab="'+id+'"]');
+if(old)old.click();
+grid.style.display='none';
+back.style.display='block';
+document.body.classList.add('home-section');
+window.scrollTo(0,0);
+};
+grid.appendChild(b);
+});
+
+const back=document.createElement('button');
+back.id='homeBack';
+back.textContent='← ANA MENÜ';
+back.onclick=()=>{
+['dashboard','checks','expiry','stock','staff','reports','history','handover','minutes','notes','printReport','targetManagement'].forEach(id=>{
+const e=document.getElementById(id);
+if(e)e.classList.add('hidden');
+});
+grid.style.display='grid';
+back.style.display='none';
+document.body.classList.remove('home-section');
+window.scrollTo(0,0);
+};
+
+nav.style.display='none';
+main.insertBefore(grid,main.firstChild);
+main.insertBefore(back,grid);
+
+['dashboard','checks','expiry','stock','staff','reports','history','handover','minutes','notes','printReport','targetManagement'].forEach(id=>{
+const e=document.getElementById(id);
+if(e)e.classList.add('hidden');
+});
+})();
+</script>
