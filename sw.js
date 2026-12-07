@@ -1,5 +1,5 @@
 
-const CACHE='akilli-restoran-shell-v11';
+const CACHE='akilli-restoran-shell-v12';
 
 const CORE=[
   './',
