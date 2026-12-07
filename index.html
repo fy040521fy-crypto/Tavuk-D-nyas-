@@ -2532,3 +2532,35 @@ if(e)e.classList.add('hidden');
 });
 })();
 </script>
+<style>
+body>main>.tabs{
+ display:grid!important;
+ grid-template-columns:1fr 1fr!important;
+ gap:12px!important;
+ position:static!important;
+ width:100%!important;
+ padding:12px!important;
+ background:transparent!important;
+ border:0!important;
+}
+#dashboard{display:none!important}
+body>main>.tabs>[data-tab="dashboard"]{display:none!important}
+body>main>.tabs>button,
+body>main>.tabs>details{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ min-height:115px!important;
+ width:100%!important;
+ box-sizing:border-box!important;
+ border:1px solid #d9a441!important;
+ border-radius:18px!important;
+ background:linear-gradient(145deg,#30203f,#11111e)!important;
+ color:white!important;
+ font-size:16px!important;
+ font-weight:bold!important;
+ text-align:center!important;
+}
+body>main>.tabs>details{flex-direction:column}
+body>main>.tabs>details summary{padding:20px 5px}
+</style>
