@@ -2593,4 +2593,30 @@ body>main>.tabs>details button{
  width:100%!important;
  padding:12px!important;
 }
+/* TÜM ANA PANEL KUTULARI KARE */
+#dashboard .dash-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;
+}
+
+#dashboard .dash-grid > .dash-card{
+  aspect-ratio:1 / 1!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:8px!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+
+#dashboard .dash-grid > .dash-card h3{
+  display:none!important;
+}
+
+@media(max-width:600px){
+  #dashboard .dash-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
 </style>
