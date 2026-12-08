@@ -2711,5 +2711,83 @@ body>main>.tabs details{
   padding:8px!important;
   border-radius:14px!important;
 }
+ 
+/* STOK LISTESI - MODERN KART TASARIMI */
+#stock .tablewrap{
+ overflow:visible!important;
+}
+#stock table{
+ width:100%!important;
+ min-width:0!important;
+ border-collapse:separate!important;
+ border-spacing:0 12px!important;
+}
+#stock thead{
+ display:none!important;
+}
+#stock tbody{
+ display:block!important;
+}
+#stock tbody tr{
+ display:grid!important;
+ grid-template-columns:1fr 1fr!important;
+ gap:10px!important;
+ padding:15px!important;
+ margin-bottom:12px!important;
+ background:linear-gradient(145deg,#211832,#12121f)!important;
+ border:1px solid #7545a5!important;
+ border-radius:16px!important;
+ box-shadow:0 4px 14px #0005!important;
+}
+#stock tbody td{
+ display:block!important;
+ border:0!important;
+ padding:5px!important;
+ font-size:14px!important;
+ color:#f5efff!important;
+}
+#stock tbody td:first-child{
+ grid-column:1 / -1!important;
+ color:#e8caff!important;
+ font-size:17px!important;
+ font-weight:800!important;
+ border-bottom:1px solid #49306b!important;
+ padding-bottom:10px!important;
+}
+#stock tbody td:nth-child(2)::before{
+ content:"MEVCUT STOK";
+ display:block;
+ color:#b7a9ca;
+ font-size:10px;
+ margin-bottom:4px;
+}
+#stock tbody td:nth-child(3)::before{
+ content:"MINIMUM STOK";
+ display:block;
+ color:#b7a9ca;
+ font-size:10px;
+ margin-bottom:4px;
+}
+#stock tbody td:nth-child(4){
+ grid-column:1 / -1!important;
+ color:#65e6a1!important;
+ font-weight:700!important;
+}
+#stock tbody td:last-child{
+ grid-column:1 / -1!important;
+ display:flex!important;
+ flex-wrap:wrap!important;
+ gap:7px!important;
+}
+#stock tbody td:last-child button{
+ flex:1!important;
+ min-width:75px!important;
+}
+#stock tbody td:last-child button.secondary{
+ background:#302044!important;
+ color:#f5efff!important;
+ border:1px solid #7545a5!important;
+}
+
 </style>
 
